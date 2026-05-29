@@ -4,7 +4,7 @@ using WebApplication1.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add MVC services
+// MVC services
 builder.Services.AddControllersWithViews();
 
 // Database setup - Connecting to MySQL
@@ -69,7 +69,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Middleware - Session MUST come before Authorization
+
 app.UseSession();
 app.UseAuthorization();
 

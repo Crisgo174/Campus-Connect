@@ -7,8 +7,8 @@ namespace WebApplication1.Controllers
 {
     public class CalendarController(ApplicationDbContext context) : Controller
     {
-        // 1. VIEW MY CALENDAR
-        // URL: /Calendar/Index
+        // VIEW MY CALENDAR
+       
         public IActionResult Index()
         {
             var email = HttpContext.Session.GetString("UserEmail");
@@ -23,9 +23,7 @@ namespace WebApplication1.Controllers
             return View(myEvents);
         }
 
-        // 2. ADD TO CALENDAR (Register)
-        // Updated parameter to 'id' to stay consistent with Remove and Home links
-        // URL: /Calendar/Add?id=4
+        // ADD TO CALENDAR (Register)
         public IActionResult Add(int id)
         {
             var userId = HttpContext.Session.GetInt32("UserId");
@@ -63,7 +61,7 @@ namespace WebApplication1.Controllers
         }
 
         // 3. REMOVE FROM CALENDAR (Unregister)
-        // URL: /Calendar/Remove?id=4
+        
         public IActionResult Remove(int id)
         {
             var userId = HttpContext.Session.GetInt32("UserId");

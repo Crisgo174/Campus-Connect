@@ -10,7 +10,7 @@
 
         public string Details { get; set; } = string.Empty;
 
-        // ⭐ NEW: who created the event
+        //who created the event
         public string CreatedBy { get; set; } = string.Empty;
     }
 }

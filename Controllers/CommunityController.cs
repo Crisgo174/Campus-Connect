@@ -13,13 +13,13 @@ namespace WebApplication1.Controllers
             _context = context;
         }
 
-        // ================= REDIRECT (NO SEPARATE VIEW) =================
+        //REDIRECT
         public IActionResult Index()
         {
             return RedirectToAction("HomePage", "Home");
         }
 
-        // ================= CREATE POST =================
+        //CREATE POST
         [HttpPost]
         public IActionResult CreatePost(string content)
         {

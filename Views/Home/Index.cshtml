@@ -1,0 +1,191 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: #0f172a;
+    }
+
+    .page {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* LEFT */
+    .left-panel {
+        flex: 1;
+        position: relative;
+        background: #0f172a;
+        padding: 70px;
+        display: flex;
+        align-items: center;
+    }
+
+    .left-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 45%;
+        background:
+            linear-gradient(to bottom, rgba(15,23,42,0.2), rgba(15,23,42,0.9)),
+            url('https://media.gettyimages.com/id/1037044238/pt/foto/teenage-friends-laughing-outside.jpg?s=1024x1024&w=gi&k=20&c=u54U6SmMy5u-Yp_2apXi-st-GFBDoNjYCaDtRdoG4PE=');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .left-content {
+        position: relative;
+        color: white;
+        max-width: 520px;
+        margin-top: 120px;
+    }
+
+    .left-content h1 {
+        font-size: 54px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+    }
+
+    .left-content p {
+        color: rgba(255,255,255,0.75);
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    /* RIGHT */
+    .right-panel {
+        width: 480px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .login-box h2 {
+        font-size: 34px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .login-box p {
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+
+    .input-group {
+        margin-bottom: 18px;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .login-btn {
+        background: #2563eb;
+        color: white;
+    }
+
+    .signup-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    .signup-link a {
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .signup-link a:hover {
+        text-decoration: underline;
+    }
+
+    @@media(max-width: 900px) {
+        .left-panel { display: none; }
+        .right-panel { width: 100%; }
+    }
+</style>
+
+<div class="page">
+
+    <div class="left-panel">
+        <div class="left-image"></div>
+
+        <div class="left-content">
+            <h1>Campus Connect</h1>
+            <p>
+                A modern platform for students to connect, manage events,
+                and stay updated with campus life.
+            </p>
+        </div>
+    </div>
+
+    <div class="right-panel">
+
+        <div class="login-box">
+
+            <h2>Sign In</h2>
+            <p>Welcome back! Please login to continue.</p>
+
+            <form asp-controller="Home" asp-action="HomeIndex" method="post">
+
+                @if (ViewBag.Message != null)
+                {
+                    <p style="color:red;font-weight:600">@ViewBag.Message</p>
+                }
+
+                <div class="input-group">
+                    <input type="email" name="username" placeholder="Email" required />
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required />
+                </div>
+
+                <button type="submit" class="btn login-btn">Login</button>
+
+            </form>
+
+            <div class="signup-link">
+                Don't have an account?
+                <a asp-controller="Home" asp-action="SignUp">Register</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

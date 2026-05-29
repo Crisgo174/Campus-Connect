@@ -1,0 +1,106 @@
+﻿@using WebApplication1.Models
+@model List<Event>
+@{
+    Layout = null;
+    var studentName = ViewBag.FirstName as string ?? "Student";
+    var posts = ViewBag.Posts as List<CommunityPost> ?? new List<CommunityPost>();
+    var joinedEventIds = ViewBag.UserEvents as List<int> ?? new List<int>();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect - Dashboard</title>
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; margin: 0; color: #0f172a; }
+        .custom-nav { background: #0f172a; padding: 1rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { font-weight: 800; font-size: 1.5rem; color: #ffffff; text-decoration: none; }
+        .nav-menu a { color: #ffffff; text-decoration: none; margin-left: 25px; font-weight: 500; }
+        .hero-banner { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; padding: 4rem; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; }
+        .main-grid { display: grid; grid-template-columns: 1fr 350px; gap: 30px; padding: 2rem 4rem; max-width: 1400px; margin: 0 auto; }
+        .card { background: #ffffff; border-radius: 20px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }
+        .btn { background: #2563eb; color: #ffffff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-joined { background: #dcfce7; color: #166534; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; display: inline-block; width: 100%; text-align: center; cursor: default; }
+        .reply-box { display: flex; gap: 10px; margin-top: 15px; }
+        .reply-input { flex: 1; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; outline: none; }
+        .reply-btn { background: #2563eb; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<nav class="custom-nav">
+    <a href="#" class="nav-brand">Campus Connect</a>
+    <div class="nav-menu">
+        <a asp-action="HomePage">Dashboard</a>
+        <a asp-controller="Calendar" asp-action="Index">My Calendar</a>
+        <a asp-action="Support">Support</a> 
+        <a asp-action="Index" style="color: #f87171;">Logout</a>
+    </div>
+</nav>
+
+<div class="hero-banner">
+    <h1 style="margin:0; font-size: 2.5rem;">
+        Hi, @(Context.Session.GetString("UserName") ?? "Student")!
+    </h1>
+    <p style="opacity: 0.9; font-size: 1.1rem;">Manage your events and talk with your community.</p>
+</div>
+
+<div class="main-grid">
+    <div class="card">
+        <h2 style="margin-top:0;">Community Feed</h2>
+        <form asp-action="CreatePost" method="post">
+            <textarea name="content" placeholder="What's on your mind?" style="width:100%; border-radius:12px; border:1px solid #cbd5e1; padding:15px; height:80px; resize:none;"></textarea>
+            <div style="text-align:right; margin-top:10px;"><button type="submit" class="btn">Post Update</button></div>
+        </form>
+        <hr style="margin:30px 0; border:0; border-top:1px solid #f1f5f9;">
+        
+        @foreach (var post in posts) {
+            <div style="margin-bottom:30px; padding-bottom: 20px; border-bottom: 1px solid #f1f5f9;">
+                <div style="font-weight:700; color: #2563eb;">@post.UserEmail</div>
+                <p>@post.Content</p>
+                <div style="margin-left: 20px; background: #f8fafc; padding: 15px; border-radius: 12px;">
+                    @foreach (var r in post.Replies ?? new List<CommunityReply>()) {
+                        <div style="font-size: 0.9rem; margin-bottom: 8px;"><b>@r.UserEmail:</b> @r.Content</div>
+                    }
+                    <form asp-action="CreateReply" method="post" class="reply-box">
+                        <input type="hidden" name="postId" value="@post.Id" />
+                        <input type="text" name="replyContent" placeholder="Write a reply..." required class="reply-input" />
+                        <button type="submit" class="reply-btn">Reply</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div>
+        <div class="card">
+            <h3>Upcoming Events</h3>
+            @foreach (var ev in Model) {
+                <div style="padding:12px; background:#f8fafc; border-radius:10px; margin-bottom:12px; border: 1px solid #f1f5f9;">
+                    <div style="font-weight:700;">@ev.Title</div>
+                    <div style="font-size:0.8rem; color:#64748b;">@ev.EventDate.ToString("MMM dd, yyyy")</div>
+                    
+                    @if (joinedEventIds.Contains(ev.Id)) {
+                        <div class="btn-joined" style="margin-top:5px; font-size:0.75rem;">✓ Joined</div>
+                        <div style="text-align:center; margin-top:5px;">
+                            <a asp-controller="Home" asp-action="UnregisterFromEvent" asp-route-id="@ev.Id" 
+                               style="color:#ef4444; font-size:0.75rem; text-decoration:none; font-weight:600;"
+                               onclick="return confirm('Leave this event?')">
+                               Leave Event
+                            </a>
+                        </div>
+                    } else {
+                        <a asp-controller="Home" asp-action="RegisterForEvent" asp-route-id="@ev.Id" 
+                           class="btn" style="font-size:0.75rem; padding:6px 12px; width: 100%; text-align: center; margin-top:5px;">
+                           Join Now
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+</body>
+</html>

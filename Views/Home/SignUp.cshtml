@@ -1,0 +1,127 @@
+﻿
+@{
+    Layout = null;
+    ViewData["Title"] = "Sign Up";
+}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: #0f172a;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .signup-box {
+        width: 100%;
+        max-width: 420px;
+        background: white;
+        padding: 40px;
+        border-radius: 18px;
+    }
+
+    .signup-box h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .signup-box p {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .input-group {
+        margin-bottom: 14px;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .signup-btn {
+        background: #2563eb;
+        color: white;
+        margin-top: 10px;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 14px;
+    }
+
+    .login-link a {
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="signup-box">
+
+    <h2>Create Account</h2>
+    <p>Join Campus Connect today</p>
+
+    <form asp-controller="Home" asp-action="SignUp" method="post">
+
+        @if (ViewBag.Message != null)
+        {
+            <p style="color:red;font-weight:600">@ViewBag.Message</p>
+        }
+
+        <div class="input-group">
+            <input type="text" name="firstname" placeholder="First Name" required />
+        </div>
+
+        <div class="input-group">
+            <input type="text" name="lastname" placeholder="Last Name" required />
+        </div>
+
+        <div class="input-group">
+            <input type="email" name="email" placeholder="Email" required />
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder="Password" required />
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="confirmPassword" placeholder="Confirm Password" required />
+        </div>
+
+        <button type="submit" class="btn signup-btn">Sign Up</button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a asp-controller="Home" asp-action="Index">Login</a>
+    </div>
+
+</div>

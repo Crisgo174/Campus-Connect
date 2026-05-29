@@ -1,0 +1,39 @@
+﻿@model List<WebApplication1.Models.User>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Registrations</title>
+</head>
+<body style="background-color: #f8fafc; margin:0;">
+<div style="padding: 40px; font-family: sans-serif;">
+    <a href="/Home/AdminDashboard" style="color: #2563eb; text-decoration: none; font-weight: 600;">← Back to Dashboard</a>
+    <h1 style="margin-top: 20px;">Registrations for: @ViewBag.EventTitle</h1>
+    
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <thead style="background: #f8fafc;">
+        <tr>
+            <th style="padding: 15px; text-align: left; color: #64748b;">First Name</th>
+            <th style="padding: 15px; text-align: left; color: #64748b;">Last Name</th>
+            <th style="padding: 15px; text-align: left; color: #64748b;">Email Address</th>
+        </tr>
+        </thead>
+        <tbody>
+        @if (Model == null || Model.Count == 0) {
+            <tr><td colspan="3" style="padding: 40px; text-align: center; color: #64748b;">No students registered yet.</td></tr>
+        } else {
+            @foreach (var user in Model) {
+                <tr>
+                    <td style="padding: 15px; border-top: 1px solid #f1f5f9;">@user?.FirstName</td>
+                    <td style="padding: 15px; border-top: 1px solid #f1f5f9;">@user?.LastName</td>
+                    <td style="padding: 15px; border-top: 1px solid #f1f5f9;">@user?.Email</td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
